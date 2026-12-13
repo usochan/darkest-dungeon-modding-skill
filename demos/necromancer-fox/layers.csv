@@ -1,0 +1,14 @@
+slot_index,atlas_region,art_layer,bone,inspect
+2,robes,robe,scribe_torso+scribe_waist+scribe_skirt,领口跟胸腰线过渡下摆整片
+3,scroll_tube03,tail,scribe_tail,根部接腰且尾尖不带裙边
+4,scroll_tube01,raised_sleeve,scribe_raised_sleeve,抬袖跟肩
+5,scroll_tube02,grip_scroll,scribe_grip_scroll,手与卷轴上端不分离
+6,chain_belt02,casting_sleeve,scribe_casting_sleeve,另一只袖子随肩
+7,chain_belt01,palm,scribe_palm,掌根与袖口重叠
+8,rope,index,scribe_index,食指绕指根
+9,canopic_jar01,middle,scribe_middle,中指随掌
+10,canopic_jar02,ring,scribe_ring,无名指随掌
+11,left_arm,pinky,scribe_pinky,小指幅度最小
+12,right_arm,head,scribe_head,面罩和头同步
+13,cowl,ear_left,scribe_ear_left,耳根固定
+14,ring,ear_right,scribe_ear_right,两耳错开

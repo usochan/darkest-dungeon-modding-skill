@@ -1,0 +1,13 @@
+{
+  "subject": "necromancer",
+  "root": "monsters/necromancer",
+  "definitions": ["necromancer_A/necromancer_A.art.darkest", "necromancer_B/necromancer_B.art.darkest", "necromancer_C/necromancer_C.art.darkest"],
+  "skins": [],
+  "extra_animations": ["combat", "defend"],
+  "media": ["combat.gif", "idle-frames.png", "skills.png", "layers.csv"],
+  "skills": [
+    {"id":"unholy_smite", "anim":"attack_melee", "fx":"smite", "target":"blood_splatter", "replace_fx":true, "check":"前伸的爪子接上施放光，命中血花留在目标胸部。"},
+    {"id":"unholy_judgement", "anim":"attack_ranged", "fx":"judgement", "target":"judgement_target", "replace_fx":true, "check":"掌心红光和目标落点分别看。"},
+    {"id":"unholy_curse", "anim":"attack_ranged", "fx":"curse", "target":"curse_target", "replace_fx":true, "check":"抬手姿势共用，黑白光和目标效果单独核对。"}
+  ]
+}

@@ -8,16 +8,27 @@
 4. 用与目标运行时兼容的 FMOD 工具构建自己的 bank。按同版本成功样包设置目录和清单，让 override 指向新 bank 里真正存在的事件 GUID。编辑多条有共用声源的事件时，先确定能否仅替换其中一层。不同项目不能直接套用另一包的 GUID。
 5. 离线先验证 bank 可以装载、列出的事件存在并可启动。进游戏再听实际触发、左右声像、延迟、字幕同步与尾音。加载日志只证明游戏读到了资源。共用美德、折磨、死亡之门、环境音乐各做一次对照，确认改动范围。
 
-## 可复现的事件清单
+## 两个项目如何决定是否需要声音文件
 
-| 包 | 原事件 | 覆盖理由 |
-| --- | --- | --- |
-| 小鲸鱼 | `event:/char/ally/abomination_manacles_human` | 尾巴击中。保留接触重量，追加水声回响 |
-| 小鲸鱼 | `event:/char/ally/abomination_manacles_miss_human` | 尾巴落空。挥动可闻，少了命中的低频撞击 |
-| 先祖 | `event:/vo/neutral/darkest_04_obstacle_01` 至 `_03` | 三段终章障碍旁白 |
-| 先祖 | `event:/vo/bad/darkest_boss_01` 至 `_04` | 四段终战旁白。失败旁白 darkest_fail 保留原声 |
+- [Grok 大小姐](../demos/grok/README.md) 的「已找到片！」属于本地化键 `hellion+str_critbyhero` 的候选气泡。先查角色自己打出暴击时的文本池、简中编译文件和显示时长。这个包没有添加语音音库。
+- [亡灵法师小狐狸](../demos/necromancer-fox/README.md) 的两种远程技能共用身体动作，分别保留原技能对应的声音。分两次触发，记录角色抬手、掌心亮光、目标受击三个时刻。若关闭模组时也有延迟，先检查游戏速度和原事件。
 
-两个案例的实际加载关系相同。小鲸鱼的 `audio/fishmaid_tail.campaign.load_order.json` 中，`load_order` 列出 `secondary_banks/fishmaid_tail.bank`，相对于 audio 目录。相邻的 `fishmaid_tail.campaign.guid_overrides.json` 使用 `event_guid_overrides` 数组，每项有原 `event_id` 和新 `guid_override`。先祖对应的文件前缀为 `shinku_dd4`。按这个结构理解清单，再从**自己刚构建的 bank**取真实 GUID。多个模组改同一事件时还要检查加载顺序。
+### 需要新增音库时
+
+先在工作记录中填好下表，再生成文件。每个分支单独一行，空白项留待查证。
+
+| 触发条件 | 原 event path | 新 bank 相对路径 | 新事件 GUID | 实机听到的结果 |
+| --- | --- | --- | --- | --- |
+| 技能命中 | 待查 | 待构建 | 从本次构建读取 | 待测 |
+| 同技能落空 | 待查 | 待构建 | 从本次构建读取 | 待测 |
+
+以战役范围为例，`audio/<项目>.campaign.load_order.json` 的 `load_order` 列出相对 audio 的路径，如 `secondary_banks/<项目>.bank`。对应的 `audio/<项目>.campaign.guid_overrides.json` 使用 `event_guid_overrides` 数组。每项的 `event_id` 指向原事件，`guid_override` 指向新 bank 内真实存在的事件。范围和字段先与本机有效样包核对。不要把占位符当成可发布文件。
+
+### 有英文旁白却没看到中文字幕
+
+1. 从日志找 `Narration: entry`，记下实际的 `audio_event`。这条记录只能说明触发了事件。
+2. 从对应语言表找字幕。例如庭院男爵入口的 `/vo/crimson_court/ccq00_starting_room` 可查 `str_vo_crimson_court_ccq00_starting_room_0`。核对编译后的简中表，再看游戏实际显示。
+3. 本例构建的字幕设置 `high` 为上方，`low` 为下方，`off` 为关闭。启动参数、用户设置及演示档存在冲突时，先去掉重复覆盖再重开。只在演示环境处理教程旁白。
 
 ## 听起来不对时
 

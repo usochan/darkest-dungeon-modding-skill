@@ -1,0 +1,17 @@
+{
+  "subject": "hellion",
+  "root": "heroes/hellion",
+  "definitions": ["hellion.art.darkest"],
+  "skins": ["hellion_A", "hellion_B", "hellion_C", "hellion_D"],
+  "extra_animations": ["combat", "idle", "walk", "investigate", "camp", "defend", "heroic", "afflicted"],
+  "media": ["combat.gif", "walk.gif", "idle-frames.png", "skills.png", "impacts.png", "town.png"],
+  "skills": [
+    {"id":"wicked_hack", "anim":"attack_high", "fx":"wicked_hack", "target":"blood_splatter", "replace_fx":true, "check":"一号位打前排，核对手和握柄。"},
+    {"id":"iron_swan", "anim":"attack_leap", "fx":"iron_swan", "target":"blood_splatter", "replace_fx":true, "check":"一号位打四号位，看离地高度和上挑光弧。"},
+    {"id":"barbaric_yawp", "anim":"attack_ranged", "fx":"barbaric_yawp", "target":"blood_splatter", "replace_fx":true, "check":"双手靠近嘴边，两侧袖口分开。"},
+    {"id":"if_it_bleeds", "anim":"attack_high", "fx":"if_it_bleeds", "target":"blood_splatter", "replace_fx":true, "check":"与第一招共用姿势，单独核对流血特效。"},
+    {"id":"breakthru", "anim":"attack_charge", "fx":"breakthru", "target":"blood_splatter", "replace_fx":true, "check":"从二号位前进一格，检查落脚和光带。"},
+    {"id":"adrenaline_rush", "anim":"attack_buff", "fx":"adrenaline_rush", "target":"", "replace_fx":false, "check":"自身强化，检查原特效与新身体中心。"},
+    {"id":"bleed_out", "anim":"attack_low", "fx":"bleed_out", "target":"blood_splatter", "replace_fx":false, "check":"一号位打最前方，看低姿势返回待机。"}
+  ]
+}
