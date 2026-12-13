@@ -8,6 +8,8 @@
 | [七招与受击](demos/grok/skills.png) · [行走](demos/grok/walk.gif) · [图标与城镇](demos/grok/town.png) | [近战、两种施法、受击和死亡](demos/necromancer-fox/skills.png) · [13 层对应表](demos/necromancer-fox/layers.csv) |
 | 练习同一姿势配不同特效，检查四套皮肤槽位 | 练习沿用旧槽位挂新画稿，检查三个难度 |
 
+Grok 更新了待机与行走。可以从[同一张脸为什么动起来发虚](demos/grok/README.md#detail)开始，试着定位裙摆突然上提的原因，再看[折磨与美德的演出](demos/grok/resolve.png)。
+
 ### 把这一段发给 AI
 
 > 先读仓库根目录 SKILL.md 和最接近我目标的一个案例。我要把〔原职业或 Boss〕换成〔新形象〕，保留原玩法。先查我这台电脑里的原版调用，给出实际文件路径、需要画的姿势、复用的特效和还缺的材料。先做战斗待机和最难的一招，交付同尺度动图、关键帧和自查结果。看不到的资源写待确认，没进游戏测过的项目保留待测。

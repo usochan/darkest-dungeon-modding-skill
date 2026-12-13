@@ -14,7 +14,7 @@ description: 制作、检查和交接《暗黑地牢》一代英雄、怪物及 
 | 英雄皮肤、职业名、行走、技能图标 | [Grok 大小姐](demos/grok/README.md) 和 [调用数据](demos/grok/case.json) | 哪些技能共用身体，PNG 从哪个配色目录加载？ |
 | Boss、怪物、多难度、施法、死亡 | [亡灵法师小狐狸](demos/necromancer-fox/README.md) 和 [分层表](demos/necromancer-fox/layers.csv) | 哪个文件选择动作，哪些效果出现在目标身上？ |
 | 从一张图起步、读不懂 atlas | [第一套资源](references/first-build.md) | 哪部分能直接换图，哪部分需要改网格或补画？ |
-| 扭曲、滑步、打击无力 | [动作排查](references/motion.md) | 固定其他部位后，哪条轨道能单独复现问题？ |
+| 扭曲、滑步、打击无力、脸部闪烁 | [动作排查](references/motion.md) 和 [Grok 同帧对照](demos/grok/README.md#detail) | 固定其他部位后，哪条轨道能单独复现问题？原尺寸渲染和录像中是否都能看到？ |
 | 音效、台词、字幕、发布故障 | [声音](references/audio.md) 和 [接入](references/integration.md) | 游戏实际加载了哪份文件，观察到什么？ |
 
 如果运行环境只能读文字，先打开案例的 `case.json`。每行技能中的 `anim` 是身体，`fx` 在施放者一侧，`target` 在目标一侧。`replace_fx` 只描述本案例是否替换施放端特效。首个交付按下表进行。
