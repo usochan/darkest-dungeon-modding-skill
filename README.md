@@ -19,11 +19,11 @@ python -X utf8 scripts/check_route.py --goal airift_arbiter_B
 
 ## 换皮篇 · 英雄和 Boss
 
-| 英雄 · [Grok 大小姐替换恶女](demos/grok/README.md) | Boss · [亡灵法师小狐狸](demos/necromancer-fox/README.md) |
+| 英雄 · [Grok 大小姐替换恶女](demos/grok/README.md) | Boss · [跛行者 · 大肥鱼与小鲸](demos/whale-shambler/README.md) |
 | :---: | :---: |
-| ![Grok 战斗待机，注意肩上的长柄和鞋底](demos/grok/combat.gif) | ![小狐狸战斗待机，注意垂下的卷轴和耳尖](demos/necromancer-fox/combat.gif) |
-| [七招与受击](demos/grok/skills.png) · [行走](demos/grok/walk.gif) · [图标与城镇](demos/grok/town.png) | [近战、两种施法、受击和死亡](demos/necromancer-fox/skills.png) · [13 层对应表](demos/necromancer-fox/layers.csv) |
-| 练习同一姿势配不同特效，检查四套皮肤槽位 | 练习沿用旧槽位挂新画稿，检查三个难度 |
+| ![Grok 战斗待机，注意肩上的长柄和鞋底](demos/grok/combat.gif) | ![大肥鱼战斗待机，观察烛火、腹口与触须](demos/whale-shambler/combat.gif) |
+| [七招与受击](demos/grok/skills.png) · [行走](demos/grok/walk.gif) · [图标与城镇](demos/grok/town.png) | [四招动图](demos/whale-shambler/attack.gif) · [拆层图](demos/whale-shambler/binding.png) · [48 槽绑定表](demos/whale-shambler/layers.csv) |
+| 练习同一姿势配不同特效，检查四套皮肤槽位 | 练习腹口开合与烛光跟随，沿召唤链检查[小鲸](demos/whale-shambler/calf.gif) |
 
 Grok 更新了待机与行走。可以从[同一张脸为什么动起来发虚](demos/grok/README.md#detail)开始，试着定位裙摆突然上提的原因，再看[折磨与美德的演出](demos/grok/resolve.png)。
 
@@ -37,7 +37,7 @@ Grok 更新了待机与行走。可以从[同一张脸为什么动起来发虚](
 
 ```sh
 python -X utf8 scripts/check_case.py grok
-python -X utf8 scripts/check_case.py necromancer-fox
+python -X utf8 scripts/check_case.py whale-shambler
 python -X utf8 scripts/check_case.py grok --plan
 ```
 

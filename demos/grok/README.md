@@ -1,6 +1,6 @@
 # 英雄示例 · Grok 大小姐替换恶女
 
-[技能入口](../../SKILL.md) · [术语与第一套资源](../../references/first-build.md) · [机器可读技能表](case.json) · [小狐狸案例](../necromancer-fox/README.md)
+[技能入口](../../SKILL.md) · [术语与第一套资源](../../references/first-build.md) · [机器可读技能表](case.json) · [跛行者与小鲸案例](../whale-shambler/README.md)
 
 **目标**　仍由 `hellion` 占用原恶女的职业位置。保留技能效果、升级、数值和美德概率。改变角色外观、施放特效、图标和文本。下图来自项目离线渲染，左边看持柄与呼吸，右边看脚和衣摆。
 

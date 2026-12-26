@@ -1,0 +1,44 @@
+{
+  "title": "跛行者 · 大肥鱼与小鲸",
+  "version": "0.12",
+  "tiers": ["A", "B", "C", "E"],
+  "media": ["combat.gif", "calf.gif", "attack.gif", "skills.png", "binding.png", "defense.png", "ground.png", "layers.csv"],
+  "actors": [
+    {
+      "subject": "shambler",
+      "root": "monsters/shambler",
+      "skins": [],
+      "extra_animations": ["combat", "defend", "dead"],
+      "skills": [
+        {
+          "id": "shamble_fwd", "anim": "attack_tentacle", "fx": "tentacle", "replace_fx": true,
+          "target": "blood_splatter", "area_pos_offset": [-100, 0],
+          "check": "前进一格，双掌弧光贴住触腕。分开记录命中、落空和召唤。"
+        },
+        {
+          "id": "shamble_back", "anim": "attack_spores", "fx": "spores", "replace_fx": true,
+          "target": "blood_splatter", "area_pos_offset": [-150, -75], "target_area_pos_offset": [150, 0],
+          "check": "后退一格，六颗星孢从腹口向左上散开。检查目标血花和召唤。"
+        },
+        {
+          "id": "shambler_howl", "anim": "attack_howl", "fx": "howl", "replace_fx": true,
+          "target": "stress_cloud", "area_pos_offset": [-150, 0], "target_area_pos_offset": [150, 0],
+          "check": "原地转尾，裂光落地且巨眼可见。压力云在目标胸部。"
+        }
+      ]
+    },
+    {
+      "subject": "shambler_tentacle",
+      "root": "monsters/shambler_tentacle",
+      "skins": [],
+      "extra_animations": ["combat", "defend"],
+      "skills": [
+        {
+          "id": "tentacle_slap", "anim": "attack_melee", "fx": "slap", "replace_fx": true,
+          "target": "blood_splatter",
+          "check": "小鲸触须前伸，同一次施放有两轮波纹。分开看自身强化与目标血花。"
+        }
+      ]
+    }
+  ]
+}

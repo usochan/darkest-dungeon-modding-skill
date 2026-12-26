@@ -1,6 +1,6 @@
 ---
 name: darkest-dungeon-modding
-description: 制作、检查和交接《暗黑地牢》一代模组。涵盖独立剧情战役、城镇事件、固定地图、怪物决策与变身、英雄和 Boss 换皮、Spine 拆件绑定、动作特效、配乐配音、FMOD 和工坊验收。战役与机械女仆看《第三声》，英雄看 Grok，Boss 换皮看亡灵法师小狐狸。
+description: 制作、检查和交接《暗黑地牢》一代模组。涵盖独立剧情战役、城镇事件、固定地图、怪物决策与变身、英雄和 Boss 换皮、Spine 拆件绑定、动作特效、配乐配音、FMOD 和工坊验收。战役与机械女仆看《第三声》，英雄看 Grok，Boss 换皮看跛行者 · 大肥鱼与小鲸。
 ---
 
 # 暗黑地牢一代模组制作
@@ -26,12 +26,12 @@ description: 制作、检查和交接《暗黑地牢》一代模组。涵盖独�
 | 遇到的任务 | 必读 | 做完这一步要能回答 |
 | --- | --- | --- |
 | 英雄皮肤、职业名、行走、技能图标 | [Grok 大小姐](demos/grok/README.md) 和 [调用数据](demos/grok/case.json) | 哪些技能共用身体，PNG 从哪个配色目录加载？ |
-| Boss、怪物、多难度、施法、死亡 | [亡灵法师小狐狸](demos/necromancer-fox/README.md) 和 [分层表](demos/necromancer-fox/layers.csv) | 哪个文件选择动作，哪些效果出现在目标身上？ |
+| Boss、怪物、召唤物、多难度、死亡 | [跛行者 · 大肥鱼与小鲸](demos/whale-shambler/README.md) 和 [分层表](demos/whale-shambler/layers.csv) | 本体与召唤物各读哪个目录？身体定格时，哪些轨道还在动？ |
 | 从一张图起步、读不懂 atlas | [第一套资源](references/first-build.md) | 哪部分能直接换图，哪部分需要改网格或补画？ |
 | 扭曲、滑步、打击无力、脸部闪烁 | [动作排查](references/motion.md) 和 [Grok 同帧对照](demos/grok/README.md#detail) | 固定其他部位后，哪条轨道能单独复现问题？原尺寸渲染和录像中是否都能看到？ |
 | 音效、台词、字幕、发布故障 | [声音](references/audio.md) 和 [接入](references/integration.md) | 游戏实际加载了哪份文件，观察到什么？ |
 
-如果运行环境只能读文字，先打开案例的 `case.json`。每行技能中的 `anim` 是身体，`fx` 在施放者一侧，`target` 在目标一侧。`replace_fx` 只描述本案例是否替换施放端特效。首个交付按下表进行。
+如果运行环境只能读文字，先打开案例的 `case.json`。跛行者按 `actors` 分开读本体和小鲸的 `skills`。每行技能中的 `anim` 是身体，`fx` 在施放者一侧，`target` 在目标一侧。`replace_fx` 只描述本案例是否替换施放端特效。首个交付按下表进行。
 
 ## 2　换皮从一个样包推进
 
@@ -65,4 +65,4 @@ description: 制作、检查和交接《暗黑地牢》一代模组。涵盖独�
 备份和回滚 =
 ```
 
-运行 `python -X utf8 scripts/check_case.py grok --plan` 可以得到七行空白验收记录。换成 `necromancer-fox` 得到三行。新角色要按实际定义重建行，另补待机、行走、受击、死亡等非主动技能。
+运行 `python -X utf8 scripts/check_case.py grok --plan` 可以得到七行空白验收记录。换成 `whale-shambler` 得到四行（本体三招、小鲸一招）。新角色要按实际定义重建行，另补待机、行走、受击、死亡等非主动技能。

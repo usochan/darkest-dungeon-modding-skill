@@ -59,17 +59,100 @@ def check_page(root, data, folder, name):
         require(actual == expected, f"{png}: {actual} differs from {atlas} {expected}")
 
 
+def shambler_art(path, skills):
+    """Compare the fields used by these single-line monster skill definitions."""
+    present(path)
+    rows = {}
+    for line in path.read_text("utf-8-sig").splitlines():
+        line = line.partition("//")[0].strip()
+        if not line.startswith("skill:"):
+            continue
+        fields = dict(re.findall(r'\.(\w+)\s+"([^"]*)"', line))
+        name = fields.get("id")
+        require(name and name not in rows, f"{path}: missing or duplicate ID {name!r}")
+        rows[name] = fields, line
+    require(set(rows) == {s["id"] for s in skills}, f"{path}: unexpected skill list {list(rows)}")
+    for skill in skills:
+        name = skill["id"]
+        fields, line = rows[name]
+        for key, value in (("anim", skill["anim"]), ("fx", skill["fx"]), ("targchestfx", skill["target"])):
+            require(fields.get(key) == value, f"{path} {name} .{key}: expected {value}, got {fields.get(key)}")
+        require(not re.search(r"\.targfx\b", line), f"{path} {name}: unexpected .targfx")
+        for key in ("area_pos_offset", "target_area_pos_offset"):
+            match = re.search(rf"\.{key}\b(.*?)(?=\s+\.\w+|$)", line)
+            actual = match[1].split() if match else []
+            require(actual == [str(n) for n in skill.get(key, [])],
+                    f"{path} {name} .{key}: expected {skill.get(key)}, got {actual}")
+
+
+def inspect_shambler(folder, data, args):
+    actors = data["actors"]
+    expected = {"shambler": (3, 6, 42), "shambler_tentacle": (1, 3, 6)}
+    require(sorted(a["subject"] for a in actors) == sorted(expected), "expected Shambler and its summon")
+    require(data["tiers"] == list("ABCE"), "expected variants A, B, C, E")
+    with (folder / "layers.csv").open(encoding="utf-8-sig", newline="") as source:
+        layers = list(csv.DictReader(source))
+    require(len(layers) == 48, "expected 48 combat slots")
+    plan = []
+    for actor in actors:
+        subject = actor["subject"]
+        skills = actor["skills"]
+        animations = set(actor["extra_animations"]) | {s["anim"] for s in skills}
+        effects = {s["fx"] for s in skills if s["replace_fx"] and s["fx"]}
+        slots = [r for r in layers if r["actor"] == subject]
+        count, body_count, slot_count = expected[subject]
+        require(actor["root"] == f"monsters/{subject}", f"{subject}: wrong asset root")
+        require(len(skills) == len({s["id"] for s in skills}) == len(effects) == count
+                and len(animations) == body_count, f"{subject}: check skill IDs, bodies and FX")
+        require([int(r["order"]) for r in slots] == list(range(1, slot_count + 1))
+                and len({r["slot"] for r in slots}) == slot_count, f"{subject}: check draw order")
+        for row in slots:
+            require(row["slot_bone"] and row["region"] and
+                    (row["type"] == "region" or (row["type"] == "weighted" and row["weight_bones"])),
+                    f"{subject}: incomplete binding for {row['slot']}")
+        for s in skills:
+            plan.append([s["id"], s["anim"], s["fx"], "mod", s["target"], s["check"],
+                         *(["TODO"] * 4), subject])
+        if args.game:
+            for tier in data["tiers"]:
+                variant = f"{subject}_{tier}"
+                shambler_art(args.game / actor["root"] / variant / f"{variant}.art.darkest", skills)
+        if args.package:
+            root = args.package / actor["root"]
+            for path in root.rglob("*.darkest"):
+                require(not path.name.endswith((".art.darkest", ".info.darkest")),
+                        f"{path}: unexpected override in this art-only package")
+            for kind, names in (("anim", animations), ("fx", effects)):
+                for name in sorted(names):
+                    check_page(root, actor, kind, name)
+    if args.plan:
+        out = csv.writer(sys.stdout, lineterminator="\n")
+        out.writerow(["skill", "animation", "caster_fx", "fx_source", "target_fx", "check",
+                      "art", "render", "in_game", "subscription", "actor"])
+        out.writerows(plan)
+        return
+    print("whale-shambler: skills=4 animations=9 custom_fx=4 combat_slots=48")
+    if args.game:
+        print("OK: game art mappings and offsets, 8 files (A/B/C/E)")
+    if args.package:
+        print("OK: package page names, PNG header sizes, nonempty skeletons, no actor art/info overrides")
+    if not args.game and not args.package:
+        print("OK: demo index, combat bindings and media only. No game or package checked.")
+
+
 def inspect(case, args):
     folder = DEMOS / case
     data = json.loads((folder / "case.json").read_text("utf-8-sig"))
     for name in data["media"]:
         present(folder / name)
+    if case == "whale-shambler":
+        return inspect_shambler(folder, data, args)
     skills = data["skills"]
     require(len(set(s["id"] for s in skills)) == len(skills), "duplicate skill ID")
     animations = set(data["extra_animations"]) | {s["anim"] for s in skills}
     effects = {s["fx"] for s in skills if s["replace_fx"]}
     counts = len(skills), len(animations), len(effects)
-    expected = {"grok": (7, 14, 5), "necromancer-fox": (3, 4, 3)}
+    expected = {"grok": (7, 14, 5)}
     require(counts == expected[case], f"unexpected case counts {counts}")
     if args.plan:
         out = csv.writer(sys.stdout, lineterminator="\n")
@@ -98,7 +181,7 @@ def inspect(case, args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("case", choices=["grok", "necromancer-fox"])
+    ap.add_argument("case", choices=["grok", "whale-shambler"])
     ap.add_argument("--game", type=Path, help="DD1 game root")
     ap.add_argument("--package", type=Path, help="full case package root, not the demo folder")
     ap.add_argument("--plan", action="store_true", help="print a fresh CSV test plan only")

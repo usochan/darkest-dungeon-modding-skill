@@ -1,0 +1,49 @@
+actor,order,slot,slot_bone,attachment,region,type,vertices,triangles,weight_bones,first_attached_30hz,additive
+shambler,1,shadow,root,shadow,shadow,region,4,2,,0,False
+shambler,2,mantle_0,root,mantle_0,mantle_art,weighted,1678,2962,apron bow droplet flame fluke hair1 hair2 hair3 inner lure maid mantle neck outer peduncle saucer scout0 scout1 scout2 scout3 scout4 scout5 scout6 scout7 scout8 scout9 waist,0,False
+shambler,3,mantle_1,root,mantle_1,mantle_art,weighted,1261,2252,apron back0 back1 back2 back3 back4 back5 back6 back7 far0 far1 far2 far3 far4 far5 far6 far7 far8 far9 ground hind0 hind1 hind2 hind3 hind4 hind5 hind6 jaw mantle near0 near1 near2 near3 near4 near5 near6 near7 scout0 scout1 scout2 scout3 waist,0,False
+shambler,4,deep000,mantle,deep000,deep000,weighted,221,384,apron jaw mantle waist,0,False
+shambler,5,deep002,mantle,deep002,deep002,weighted,221,384,apron jaw mantle waist,10,False
+shambler,6,deep004,mantle,deep004,deep004,weighted,221,384,apron jaw mantle waist,30,False
+shambler,7,deep006,mantle,deep006,deep006,weighted,221,384,apron jaw mantle waist,50,False
+shambler,8,deep008,mantle,deep008,deep008,weighted,221,384,apron jaw mantle waist,70,False
+shambler,9,deep010,mantle,deep010,deep010,weighted,221,384,apron jaw mantle waist,90,False
+shambler,10,deep012,mantle,deep012,deep012,weighted,221,384,apron jaw mantle waist,110,False
+shambler,11,deep014,mantle,deep014,deep014,weighted,221,384,apron jaw mantle waist,130,False
+shambler,12,deep016,mantle,deep016,deep016,weighted,221,384,apron jaw mantle waist,150,False
+shambler,13,deep018,mantle,deep018,deep018,weighted,221,384,apron jaw mantle waist,170,False
+shambler,14,deep020,mantle,deep020,deep020,weighted,221,384,apron jaw mantle waist,190,False
+shambler,15,deep022,mantle,deep022,deep022,weighted,221,384,apron jaw mantle waist,210,False
+shambler,16,deep001,mantle,deep001,deep001,weighted,221,384,apron jaw mantle waist,0,False
+shambler,17,deep003,mantle,deep003,deep003,weighted,221,384,apron jaw mantle waist,20,False
+shambler,18,deep005,mantle,deep005,deep005,weighted,221,384,apron jaw mantle waist,40,False
+shambler,19,deep007,mantle,deep007,deep007,weighted,221,384,apron jaw mantle waist,60,False
+shambler,20,deep009,mantle,deep009,deep009,weighted,221,384,apron jaw mantle waist,80,False
+shambler,21,deep011,mantle,deep011,deep011,weighted,221,384,apron jaw mantle waist,100,False
+shambler,22,deep013,mantle,deep013,deep013,weighted,221,384,apron jaw mantle waist,120,False
+shambler,23,deep015,mantle,deep015,deep015,weighted,221,384,apron jaw mantle waist,140,False
+shambler,24,deep017,mantle,deep017,deep017,weighted,221,384,apron jaw mantle waist,160,False
+shambler,25,deep019,mantle,deep019,deep019,weighted,221,384,apron jaw mantle waist,180,False
+shambler,26,deep021,mantle,deep021,deep021,weighted,221,384,apron jaw mantle waist,200,False
+shambler,27,deep023,mantle,deep023,deep023,weighted,221,384,apron jaw mantle waist,220,False
+shambler,28,drift0,drift0,drift0,drift0,region,4,2,,0,True
+shambler,29,drift1,drift1,drift1,drift1,region,4,2,,0,True
+shambler,30,drift2,drift2,drift2,drift2,region,4,2,,0,True
+shambler,31,rim_occlusion,apron,rim_occlusion,rim_occlusion,region,4,2,,0,False
+shambler,32,glance0,glance0,glance0,glance0,region,4,2,,0,False
+shambler,33,glance1,glance1,glance1,glance1,region,4,2,,0,False
+shambler,34,glance2,glance2,glance2,glance2,region,4,2,,0,False
+shambler,35,glance3,glance3,glance3,glance3,region,4,2,,0,False
+shambler,36,glance4,glance4,glance4,glance4,region,4,2,,0,False
+shambler,37,blue_face,maid,blue_face,blue_face,region,4,2,,0,False
+shambler,38,umbra,maid,umbra,umbra,region,4,2,,0,False
+shambler,39,warm_bounce,maid,warm_bounce,warm_bounce,region,4,2,,0,True
+shambler,40,rim_light,saucer,rim_light,rim_light,region,4,2,,0,True
+shambler,41,lamplight,flame,lamplight,lamplight,region,4,2,,0,True
+shambler,42,lit_wick,flame,lit_wick,lit_wick,region,4,2,,0,False
+shambler_tentacle,1,shadow,root,shadow,shadow,region,4,2,,0,False
+shambler_tentacle,2,tip,joint_tip,tip,tip,region,4,2,,0,False
+shambler_tentacle,3,feeler,joint_feeler,feeler,feeler,region,4,2,,0,False
+shambler_tentacle,4,tail,joint_tail,tail,tail,region,4,2,,0,False
+shambler_tentacle,5,calf,floating,calf,calf,region,4,2,,0,False
+shambler_tentacle,6,lids,floating,lids,lids,region,4,2,,0,False

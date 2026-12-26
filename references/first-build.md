@@ -1,6 +1,6 @@
 # 从一张立绘到第一次进游戏
 
-[回到技能入口](../SKILL.md) · [英雄路线](../demos/grok/README.md) · [怪物路线](../demos/necromancer-fox/README.md)
+[回到技能入口](../SKILL.md) · [英雄路线](../demos/grok/README.md) · [怪物路线](../demos/whale-shambler/README.md)
 
 目标是先让一个角色的战斗待机稳定显示。两个案例来自 DD1 本地制作项目，示例元数据的 TargetBuild 为 28385。先核对用户安装版本，特别是 Spine 导出格式。文档中的尖括号表示要替换的名字。
 
@@ -9,11 +9,11 @@
 | 名词 | 怎么理解 | 最容易误判的地方 |
 | --- | --- | --- |
 | 骨骼 bone | 带坐标、角度和父子关系的关节 | 父骨转动，子骨通常也会跟着走 |
-| 槽位 slot | 决定在哪里、以什么顺序和颜色显示附件 | 老槽名可以装新画。小狐狸的 `right_arm` 就显示头 |
+| 槽位 slot | 决定在哪里、以什么顺序和颜色显示附件 | 跛行者的 `mantle_0` 和 `mantle_1` 分属两个槽，却采样同一块 `mantle_art` |
 | 附件 attachment | 槽位此刻显示的图块或网格 | 同一槽位可以按时间切换附件 |
 | 网格 mesh 和权重 | 一张图由若干三角形组成，顶点可以随不同骨头运动 | 裙边的顶点若分给腿骨，迈步就会扯裙 |
 | 图集 atlas | 每张大图的页名、尺寸和小图的位置、裁切、旋转记录 | `xy` 是图集里的位置，角色在战斗里的站位由骨架和游戏决定 |
-| 动画 animation | 在时间轴上记录旋转、移动、附件切换和事件 | 文件名、技能 ID 和内部动画名可能不同。小狐狸从 `defend` 文件播放 `death` |
+| 动画 animation | 在时间轴上记录旋转、移动、附件切换和事件 | 文件名、技能 ID 和内部动画名可能不同。小鲸的 `defend` 文件还含 `death` 片段 |
 
 ## 第一步　找到正在调用的文件
 
@@ -23,7 +23,9 @@
 $game = Read-Host 'DD1 游戏根目录'
 Get-Content -LiteralPath (Join-Path $game 'heroes/hellion/hellion.art.darkest') |
     Select-String 'combat_skill:'
-Get-Content -LiteralPath (Join-Path $game 'monsters/necromancer/necromancer_A/necromancer_A.art.darkest') |
+Get-Content -LiteralPath (Join-Path $game 'monsters/shambler/shambler_A/shambler_A.art.darkest') |
+    Select-String 'skill:|deathfx'
+Get-Content -LiteralPath (Join-Path $game 'monsters/shambler_tentacle/shambler_tentacle_A/shambler_tentacle_A.art.darkest') |
     Select-String 'skill:|deathfx'
 ```
 
