@@ -1,0 +1,8 @@
+named: .name airift_ribs .chance 1 .types airift_worker_B airift_worker_B airift_worker_B airift_maid_B
+named: .name airift_nails .chance 1 .types airift_worker_B airift_worker_B airift_maid_B airift_caller_B
+named: .name airift_rollcall .chance 1 .types airift_worker_B airift_maid_B airift_caller_B airift_caller_C
+named: .name airift_winch .chance 1 .types airift_maid_B airift_caller_C airift_watcher_B
+
+named: .name airift_tribunal .chance 1 .types airift_listener_B airift_speaker_B
+
+named: .name airift_apex .chance 1 .types airift_arbiter_B

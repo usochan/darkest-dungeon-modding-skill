@@ -1,9 +1,11 @@
 # 新会话接手与复验
 
-仓库入口是 [SKILL.md](SKILL.md)。两个目录各自包含 README、动作调用数据和预览，可以把单个目录链接发给下一位作者。
+仓库入口是 [SKILL.md](SKILL.md)。整章项目先记录正在制作的版本、数据根和最短复现路径。示范链接可以单独发给下一位作者，运行脚本需要仓库的相对目录结构。
 
 | 目标 | 阅读顺序 | 第一项练习 |
 | --- | --- | --- |
+| 新战役 | [锈港](demos/rustport/README.md) → [地图](references/campaign.md) → [战斗](references/encounters.md) | 追踪裂钟，区分清场和任务完成 |
+| 机械女仆 | [绑定](references/rigging.md) → [音乐与配音](references/score-voice.md) | 复算提裙手与裙片距离，再听一次过门 |
 | 英雄 | [Grok 大小姐](demos/grok/README.md) → [技能表](demos/grok/case.json) | 找出 01、04 共用的姿势，再列出两套施放特效 |
 | Boss | [亡灵法师小狐狸](demos/necromancer-fox/README.md) → [分层表](demos/necromancer-fox/layers.csv) | 找到控制头和尾巴的骨骼，并说明为什么需要分别测两种远程施法 |
 | 完全从零做 | [第一次绑定](references/first-build.md) → [动作排查](references/motion.md) | 列出待机骨架、图集、贴图路径和一个容易拉扯的关节 |

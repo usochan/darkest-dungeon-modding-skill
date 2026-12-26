@@ -1,6 +1,23 @@
 # Darkest Dungeon Modding Skill
 
-给《暗黑地牢》一代换皮作者和接手项目的 AI。**先读 [SKILL.md](SKILL.md)，再选一个案例。** 每个案例都有完整的文件路径示例、分层方法、静态帧、动图和检查命令。直接点进示例目录也可以从头读。
+给《暗黑地牢》一代模组作者和接手制作的 AI。[SKILL.md](SKILL.md) 按任务导航。没有安装游戏也能试关节和地图练习。
+
+## [制作篇 · 《第三声》机械女仆与锈港](demos/rustport/README.md)
+
+| 常态 · 左为着色，右为同帧分层 | 破相 · 看镜片、弹簧和小腿 |
+| --- | --- |
+| ![女仆常态](demos/rustport/maid.gif) | ![女仆破相](demos/rustport/maid_broken.gif) |
+
+从[一张图绑出会提裙的女仆](references/rigging.md)，再看[七招与两种形态](references/encounters.md)、[六个房间如何安排五场战斗](references/campaign.md)、[配乐换相与配音](references/score-voice.md)。附 [关节表](demos/rustport/maid.csv)、[终战试听](demos/rustport/transition.mp3) 和 [英文干声](demos/rustport/voice-04.wav)。
+
+```sh
+python -X utf8 scripts/rig_lab.py maid --html maid.html
+python -X utf8 scripts/check_route.py --goal airift_arbiter_B
+```
+
+用浏览器打开新生成的 `maid.html`，选中 `key`，拖动滑条看钥匙轴。第二条命令沿调查表追到最后一战。完整步骤和适用范围在[制作示范](demos/rustport/README.md)。
+
+## 换皮篇 · 英雄和 Boss
 
 | 英雄 · [Grok 大小姐替换恶女](demos/grok/README.md) | Boss · [亡灵法师小狐狸](demos/necromancer-fox/README.md) |
 | :---: | :---: |

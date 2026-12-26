@@ -16,9 +16,11 @@ def local_file(root, name):
     return target
 
 
-def audit(root):
+def audit(root, game=None):
     errors, warnings = [], []
     checked = {"manifest entries": 0, "banks": 0, "events": 0}
+    if game is not None:
+        checked["game bank references"] = 0
     manifest = root / "modfiles.txt"
     if manifest.exists():
         for i, row in enumerate(manifest.read_text(encoding="utf-8-sig").splitlines(), 1):
@@ -47,6 +49,12 @@ def audit(root):
                 for item in items:
                     if kind == "load_order":
                         bank = local_file(audio, item)
+                        if game is not None and not bank.exists():
+                            base = local_file(game / "audio", item)
+                            if base.is_file() and base.stat().st_size:
+                                checked["game bank references"] += 1
+                                warnings.append(f"{path.name}: verify game bank at runtime: {item}")
+                                continue
                         if not bank.is_file() or bank.stat().st_size == 0:
                             raise ValueError(f"missing or empty bank {item}")
                         checked["banks"] += 1
@@ -72,9 +80,10 @@ def audit(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("package", type=Path)
+    parser.add_argument("--game", type=Path, help="also look for absent bank files in GAME/audio")
     args = parser.parse_args()
     try:
-        checked, warnings, errors = audit(args.package.resolve())
+        checked, warnings, errors = audit(args.package.resolve(), args.game)
     except (OSError, UnicodeError) as error:
         parser.exit(1, f"ERROR: {error}\n")
     print(", ".join(f"{key}={value}" for key, value in checked.items()))

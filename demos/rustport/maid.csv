@@ -1,0 +1,17 @@
+joint,parent,x,y,dx,dy,degrees,delay_s,curve,cycles
+feet,root,204,496,0,0,0,0,coil,1
+pelvis,feet,208,299,-4,-3.2,0.63,0,coil,1
+skirt,pelvis,224,263,0,1,-1.32,0.1,coil,1
+flounce,skirt,180,376,0,1,0.76,0.22,gust,1
+lace,pelvis,208,262,-0.4,0,-1.39,0.114,gust,1
+torso,pelvis,210,267,0,-3.3,-1.97,0.02,coil,1
+torso,pelvis,210,267,0,-1,0.75,0.075,rise,2
+bonnet,torso,174,164,0,1,-4.15,0.09,seek,1
+bonnet,torso,174,164,0,-1,-0.61,0.12,rise,2
+hair,bonnet,201,84,0,0,4,0.17,seek,1
+tie,torso,171,190,0,0,-5,0.25,coil,1
+upper,torso,232,173,0,0,-1.4,0.04,coil,1
+hand,upper,282,237,0,1,2.74,0.09,coil,1
+shaft,torso,143,210,0,1,-4,0.066,coil,1
+key,shaft,107,264,0,1,6,0.155,coil,1
+dial,torso,207,211,0,0,38,0.06,coil,3

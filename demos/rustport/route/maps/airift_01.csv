@@ -1,0 +1,7 @@
+global,room;entrance,room;,room;mash,room;curio,r;final_room,,c;,c;mash,c;curio,c;trap,c;obstacle,,,,,,,,,,,,,,
+fog_of_war=on,ROOM TILES,,,,,,CORRIDOR TILES,,,,,,COMMENT,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,
+,,room;entrance;texture=room_wall.start,c;texture=corridor_wall.00,c;curio=airift_cup;texture=corridor_wall.01,c;texture=corridor_door.basic,room;mash=airift_ribs;texture=room_wall.ribs,c;texture=corridor_wall.00,c;curio=airift_sleeve;texture=corridor_wall.01,c;texture=corridor_wall.02,c;texture=corridor_door.basic,room;mash=airift_nails;texture=room_wall.nails,c;texture=corridor_wall.03,c;curio=airift_reply;texture=corridor_wall.01,c;texture=corridor_door.basic,room;mash=airift_rollcall;texture=room_wall.rollcall,c;texture=corridor_wall.04,c;texture=corridor_wall.03,c;texture=corridor_door.basic,room;curio=airift_break;texture=room_wall.winch,c;texture=corridor_wall.05,c;curio=airift_ledger;texture=corridor_wall.04,c;texture=corridor_door.judgement,room;mash=airift_tribunal;texture=room_wall.heart;curio=airift_bell,,
+,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,
