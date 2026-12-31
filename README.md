@@ -2,6 +2,21 @@
 
 给《暗黑地牢》一代模组作者和接手制作的 AI。[SKILL.md](SKILL.md) 按任务导航。没有安装游戏也能试关节和地图练习。
 
+## 《锈港》第二章 · 从玩家指出的一根线查起
+
+[![同一帧的旧版与修订版，注意顶针、袖口和左边裙褶](demos/rustport/thread.gif)](references/thread-rig.md)
+
+左手捻线，发梢和裙子却同时往外鼓。用 [96 段采样与脚本](references/thread-rig.md) 找出最难看的一帧，再看为什么只减小摆幅会把问题挪到袖口。
+
+```sh
+python -X utf8 scripts/check_deformation.py
+```
+
+- [Boss 出招与回镜](references/boss-direction.md)　近景看着很重，拉远却瞬移。还要查预警到底跟位置还是跟人。
+- [同一地区接两章](references/campaign-sequel.md)　如何让已通关的旧存档接上续章，怎样发现速测档还在用旧地图。
+- [合包后的声音](references/audio-release.md)　落空也要听见怪物发力。查字幕首词、共用地区串曲和压缩后的循环。
+- [从试玩到工坊](references/release-delta.md)　把临时遭遇挡在发布包外，核对订阅端实际收到的文件。
+
 ## [制作篇 · 《第三声》机械女仆与锈港](demos/rustport/README.md)
 
 | 常态 · 左为着色，右为同帧分层 | 破相 · 看镜片、弹簧和小腿 |

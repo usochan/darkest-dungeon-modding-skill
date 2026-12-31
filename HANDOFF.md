@@ -4,6 +4,8 @@
 
 | 目标 | 阅读顺序 | 第一项练习 |
 | --- | --- | --- |
+| 续章与更新 | [接续](references/campaign-sequel.md) → [发布](references/release-delta.md) | 从没有续章记录的旧档返镇，逐项核对发布差异 |
+| 局部鼓包和收招跳位 | [捻线](references/thread-rig.md) → [回镜](references/boss-direction.md) | 跑 `python -X utf8 scripts/check_deformation.py`，查最差帧和两张宽镜 |
 | 新战役 | [锈港](demos/rustport/README.md) → [地图](references/campaign.md) → [战斗](references/encounters.md) | 追踪裂钟，区分清场和任务完成 |
 | 机械女仆 | [绑定](references/rigging.md) → [音乐与配音](references/score-voice.md) | 复算提裙手与裙片距离，再听一次过门 |
 | 英雄 | [Grok 大小姐](demos/grok/README.md) → [技能表](demos/grok/case.json) | 找出 01、04 共用的姿势，再列出两套施放特效 |
